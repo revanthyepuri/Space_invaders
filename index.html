@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Space Invaders - A premium arcade game built with HTML5 Canvas and JavaScript featuring progressive difficulty, particle effects, and smooth animations.">
+    <title>Space Invaders | Premium Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-left">
+                    <div class="hud-item">
+                        <span class="hud-label">SCORE</span>
+                        <span id="score-display" class="hud-value">0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">WAVE</span>
+                        <span id="wave-display" class="hud-value">1</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-item">
+                        <span class="hud-label">HEALTH</span>
+                        <div id="health-bar-container">
+                            <div id="health-bar"></div>
+                            <span id="health-text">100%</span>
+                        </div>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">LIVES</span>
+                        <span id="lives-display" class="hud-value">♥♥♥</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Screen -->
+            <div id="menu-screen" class="screen">
+                <div class="menu-content">
+                    <h1 class="game-title">
+                        <span class="title-glow">SPACE</span>
+                        <span class="title-accent">INVADERS</span>
+                    </h1>
+                    <p class="subtitle">PREMIUM EDITION</p>
+                    <div class="controls-info">
+                        <div class="control-row"><kbd>←</kbd><kbd>→</kbd> Move</div>
+                        <div class="control-row"><kbd>SPACE</kbd> Fire</div>
+                        <div class="control-row"><kbd>P</kbd> Pause</div>
+                    </div>
+                    <button id="start-btn" class="glow-btn">
+                        <span>START GAME</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <p class="hint">or press SPACE to start</p>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pause-screen" class="screen hidden">
+                <div class="pause-content">
+                    <h2 class="pause-title">PAUSED</h2>
+                    <p>Press <kbd>P</kbd> to resume</p>
+                </div>
+            </div>
+
+            <!-- Wave Complete Screen -->
+            <div id="wave-screen" class="screen hidden">
+                <div class="wave-content">
+                    <h2 class="wave-title">WAVE COMPLETE</h2>
+                    <p id="wave-score-text" class="wave-score"></p>
+                    <p class="wave-next">Next wave starting...</p>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameover-screen" class="screen hidden">
+                <div class="gameover-content">
+                    <h2 class="gameover-title">GAME OVER</h2>
+                    <div class="final-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Final Score</span>
+                            <span id="final-score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Waves Survived</span>
+                            <span id="final-wave" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Aliens Destroyed</span>
+                            <span id="final-kills" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <button id="restart-btn" class="glow-btn">
+                        <span>PLAY AGAIN</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
